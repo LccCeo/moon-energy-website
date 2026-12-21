@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>睦勤綠能微電網｜Moon Energy 太陽能屋頂電廠與綠電轉供</title>
+<meta name="description" content="睦勤綠能微電網（Moon Energy）自 2016 年投入太陽光電，於高雄、台中、彰化、台南營運 12 座屋頂型電廠、總裝置容量約 2.52 MWp，提供屋頂出租、綠電轉供與電廠維運服務。">
+<style>
+  :root{
+    --green:#1f7a4d; --green-d:#155c39; --green-l:#e8f4ed;
+    --sun:#f5a623; --sun-l:#fff5e1;
+    --ink:#1d2a24; --muted:#5d6b64; --line:#dfe7e2; --bg:#fafcfb;
+    --radius:14px; --max:1140px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .todo{background:var(--sun-l);border:1px dashed var(--sun);color:#8a5a00;padding:0 6px;border-radius:6px;font-size:.92em}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;letter-spacing:.04em}
+  .logo-mark{width:36px;height:36px}
+  .logo-img{height:54px;width:auto}
+  .logo small{display:block;font-size:.62rem;font-weight:500;color:var(--muted);letter-spacing:.12em;line-height:1}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:.96rem}
+  nav a{color:var(--muted);transition:color .2s}
+  nav a:hover{color:var(--green)}
+  .btn{display:inline-block;padding:11px 24px;border-radius:999px;font-weight:600;transition:all .2s;border:2px solid transparent;cursor:pointer;font-size:.98rem}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:var(--green-d)}
+  .btn-ghost{border-color:#fff;color:#fff}
+  .btn-ghost:hover{background:#fff;color:var(--green)}
+  .nav .btn{padding:8px 18px}
+  .menu-btn{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--ink)}
+
+  /* hero */
+  .hero{position:relative;color:#fff;background:linear-gradient(100deg,rgba(10,52,32,.94) 0%,rgba(21,92,57,.82) 45%,rgba(31,122,77,.35) 100%),url(assets/hero.jpg) center/cover;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.55),rgba(245,166,35,0) 70%)}
+  .hero-in{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:96px;padding-bottom:110px}
+  .eyebrow{display:inline-block;background:rgba(255,255,255,.14);padding:4px 14px;border-radius:999px;font-size:.85rem;letter-spacing:.08em;margin-bottom:18px}
+  .hero h1{font-size:clamp(2rem,4.4vw,3.2rem);line-height:1.3;margin-bottom:18px;letter-spacing:.02em}
+  .hero h1 span{color:#ffd27a}
+  .hero p{font-size:1.08rem;opacity:.92;max-width:520px;margin-bottom:30px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-art{display:none}
+
+  /* stats */
+  .stats{margin-top:-56px;position:relative;z-index:5}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:var(--radius);box-shadow:0 14px 40px rgba(20,60,40,.12);overflow:hidden}
+  .stat{padding:28px 22px;text-align:center;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:2rem;color:var(--green);line-height:1.2}
+  .stat b em{font-style:normal;font-size:1rem;margin-left:4px;color:var(--muted)}
+  .stat span{color:var(--muted);font-size:.92rem}
+  .stats-note{text-align:right;font-size:.8rem;color:var(--muted);margin-top:8px}
+
+  /* sections */
+  section{padding:92px 0}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 52px}
+  .sec-head .tag{color:var(--sun);font-weight:700;letter-spacing:.18em;font-size:.82rem}
+  .sec-head h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:6px 0 12px}
+  .sec-head p{color:var(--muted)}
+  .alt{background:#fff}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about-img{aspect-ratio:4/3;border-radius:var(--radius);background:linear-gradient(160deg,#cfe8d9,#9fd0b2);display:flex;align-items:center;justify-content:center;color:var(--green-d);font-weight:600;text-align:center;padding:20px}
+  .about h3{font-size:1.5rem;margin-bottom:14px}
+  .about p{color:var(--muted);margin-bottom:14px}
+  .values{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+  .value{background:var(--green-l);border-radius:12px;padding:16px;text-align:center}
+  .value b{display:block;color:var(--green-d)}
+  .value span{font-size:.85rem;color:var(--muted)}
+
+  /* services */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 24px;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(20,60,40,.1)}
+  .ico{width:52px;height:52px;border-radius:12px;background:var(--green-l);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .ico svg{width:28px;height:28px;stroke:var(--green);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:1.15rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.94rem}
+
+  /* projects */
+  .filters{display:flex;justify-content:center;gap:10px;margin-bottom:34px;flex-wrap:wrap}
+  .filter{padding:7px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.92rem;color:var(--muted);font-family:inherit}
+  .filter.on{background:var(--green);border-color:var(--green);color:#fff}
+  .projects{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .proj{background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+  .proj-img{aspect-ratio:16/8;display:flex;align-items:flex-end;padding:14px;color:#fff;font-size:.8rem;background:linear-gradient(160deg,#2a6f8f,#1f7a4d)}
+  .proj-img.b{background:linear-gradient(160deg,#4f8a3a,#c6a43a)}
+  .proj-img.c{background:linear-gradient(160deg,#305b7a,#5e9fb5)}
+  .proj-img.d{background:linear-gradient(160deg,#7a5a2f,#d79b3a)}
+  .proj-img{font-size:1.3rem;font-weight:700;letter-spacing:.1em}
+  .proj-body{padding:20px 22px}
+  .proj-body h3{font-size:1.08rem;margin-bottom:6px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86rem;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:600}
+  .pill{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:999px;background:var(--green-l);color:var(--green-d);margin-bottom:8px}
+
+  /* process */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
+  .step{text-align:center;padding:10px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:54px;height:54px;margin:0 auto 14px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:1.2rem;box-shadow:0 0 0 8px var(--green-l)}
+  .step h4{font-size:1.02rem;margin-bottom:4px}
+  .step p{font-size:.88rem;color:var(--muted)}
+
+  /* calculator */
+  .calc{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 10px 30px rgba(20,60,40,.08)}
+  .calc-form{padding:36px}
+  .calc-form label{display:block;font-weight:600;margin:14px 0 6px;font-size:.95rem}
+  .calc-form input,.calc-form select{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit}
+  .calc-out{background:linear-gradient(150deg,#155c39,#1f7a4d);color:#fff;padding:36px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+  .calc-out div b{display:block;font-size:1.9rem;color:#ffd27a;line-height:1.3}
+  .calc-out small{opacity:.75;font-size:.8rem}
+
+  /* faq */
+  .faq{max-width:820px;margin:0 auto}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+  summary::after{content:"＋";color:var(--green)}
+  details[open] summary::after{content:"－"}
+  details p{color:var(--muted);margin-top:10px}
+
+  /* news */
+  .news{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .news-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .news-item time{font-size:.82rem;color:var(--sun);font-weight:700}
+  .news-item h3{font-size:1.02rem;margin:6px 0}
+  .news-item p{font-size:.9rem;color:var(--muted)}
+
+  /* contact */
+  .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+  .info-list{list-style:none}
+  .info-list li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .info-list b{min-width:72px;color:var(--green-d)}
+  .map{margin-top:20px;aspect-ratio:16/9;border-radius:12px;background:var(--green-l);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem}
+  form.cf{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cf label{display:block;font-size:.9rem;font-weight:600;margin:12px 0 6px}
+  .cf input,.cf select,.cf textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:1rem;font-family:inherit}
+  .cf textarea{min-height:110px;resize:vertical}
+  .cf .btn{margin-top:18px;width:100%}
+  .ok{display:none;margin-top:12px;color:var(--green);font-weight:600;text-align:center}
+
+  footer{background:#0f2a1d;color:#b8c9bf;padding:50px 0 26px;font-size:.9rem}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:30px}
+  footer h4{color:#fff;margin-bottom:10px}
+  footer ul{list-style:none}
+  footer li{margin-bottom:6px}
+  footer a:hover{color:#fff}
+  .copy{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;text-align:center;font-size:.8rem}
+
+  @media (max-width:960px){
+    nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+    nav ul.open{display:flex}
+    nav ul li a{display:block;padding:14px 22px;border-top:1px solid var(--line)}
+    .menu-btn{display:block}
+    .nav .btn{display:none}
+    .hero-in,.about,.calc,.contact{grid-template-columns:1fr}
+    .hero-art{display:none}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .projects,.news{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .foot{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    section{padding:70px 0}
+    .cards,.projects,.news,.values,.row2{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><img src="assets/logo.png" alt="Moon Energy 睦勤綠能微電網" class="logo-img"></a>
+    <nav>
+      <button class="menu-btn" aria-label="開啟選單" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+      <ul id="menu">
+        <li><a href="#about">關於我們</a></li>
+        <li><a href="#services">服務項目</a></li>
+        <li><a href="#projects">案場實績</a></li>
+        <li><a href="#process">合作流程</a></li>
+        <li><a href="#calc">收益試算</a></li>
+        <li><a href="#faq">常見問題</a></li>
+        <li><a href="#news">最新消息</a></li>
+        <li><a href="#contact">聯絡我們</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="btn btn-primary">免費評估</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow">屋頂出租 ・ 綠電轉供 ・ 電廠維運</span>
+        <h1>把閒置屋頂<br>變成<span>穩定的綠色收益</span></h1>
+        <p>睦勤綠能自 2016 年起投資營運太陽光電電廠，目前在高雄、台中、彰化、台南共有 12 座屋頂電廠。由我們出資建置與維運，屋主每月領取發電回饋，輕鬆參與能源轉型。</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary" style="background:#f5a623;color:#1d2a24">預約免費場勘</a>
+          <a href="#projects" class="btn btn-ghost">看看案場實績</a>
+        </div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 400 320" aria-hidden="true">
+        <circle cx="300" cy="80" r="46" fill="#ffd27a"/>
+        <circle cx="300" cy="80" r="66" fill="none" stroke="#ffd27a" stroke-opacity=".35" stroke-width="10"/>
+        <rect x="40" y="250" width="330" height="10" rx="5" fill="#0f4a2e"/>
+        <g transform="translate(40 150) skewX(-18)">
+          <rect width="300" height="90" rx="6" fill="#123f5c"/>
+          <g stroke="#5ea5c9" stroke-width="2">
+            <line x1="75" y1="0" x2="75" y2="90"/><line x1="150" y1="0" x2="150" y2="90"/><line x1="225" y1="0" x2="225" y2="90"/>
+            <line x1="0" y1="30" x2="300" y2="30"/><line x1="0" y1="60" x2="300" y2="60"/>
+          </g>
+          <rect width="300" height="90" rx="6" fill="url(#shine)"/>
+        </g>
+        <rect x="90" y="240" width="8" height="12" fill="#cfd8d3"/><rect x="300" y="240" width="8" height="12" fill="#cfd8d3"/>
+        <defs><linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      </svg>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="wrap stats">
+    <div class="stats-grid">
+      <div class="stat"><b>12<em>座</em></b><span>營運中屋頂電廠</span></div>
+      <div class="stat"><b>2.52<em>MWp</em></b><span>總裝置容量</span></div>
+      <div class="stat"><b>322<em>萬度</em></b><span>近一年綠電轉供量</span></div>
+      <div class="stat"><b>1,526<em>公噸</em></b><span>近一年減碳量（估）</span></div>
+    </div>
+    <p class="stats-note">統計期間 2025/12–2026/11；減碳量以約 0.474 kg CO₂e/度估算，日後可串接發電監控系統自動更新</p>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about">
+      <img class="about-img" src="assets/about.jpg" alt="輔英科技大學屋頂太陽光電模組" style="object-fit:cover;width:100%;padding:0">
+      <div>
+        <div class="sec-head" style="text-align:left;margin:0 0 10px"><span class="tag">ABOUT US</span><h2>關於睦勤綠能</h2></div>
+        <p>睦勤綠能微電網股份有限公司（Moon Energy）成立於 2016 年，是一家投資、持有並營運太陽光電電廠的綠能公司。我們與大學、高中、社福機構、傳統市場及工廠合作，在閒置屋頂上建置太陽光電系統，並將發電收入依約回饋給屋主。</p>
+        <p>目前在高雄、台中、彰化、台南共營運 12 座屋頂型電廠。自 2024 年起，我們將綠電以「轉供」方式售予再生能源售電業，案場並通過經濟部標準檢驗局再生能源憑證（T-REC）設備查核，讓企業用戶能取得可追溯的綠電。</p>
+        <div class="values">
+          <div class="value"><b>誠信</b><span>公證租約・每月結算</span></div>
+          <div class="value"><b>專業</b><span>專業維運・遠端監控</span></div>
+          <div class="value"><b>永續</b><span>長期維運・20年陪伴</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">SERVICES</span><h2>服務項目</h2><p>從一片屋頂到一座電廠，我們提供完整的太陽能解決方案</p></div>
+      <div class="cards">
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></div>
+          <h3>屋頂出租</h3><p>學校、機構、市場與工廠屋頂皆可合作。由我們出資建置，租期 20 年，依發電收入比例回饋租金，屋頂還能遮陽隔熱。</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div>
+          <h3>綠電轉供</h3><p>電力以轉供方式售予再生能源售電業，並協助辦理再生能源憑證（T-REC）移轉，支援企業 RE100 與減碳目標。</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+          <h3>電廠投資與收購</h3><p>投資新建案場，也收購營運中的太陽光電電廠，從評估、申設、施工到併網全程把關。</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+          <h3>智慧監控維運</h3><p>與專業維運團隊合作，遠端監控各案場發電狀況，每年洗板與定期巡檢，異常即時處理。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">PROJECTS</span><h2>案場實績</h2><p>12 座營運中屋頂型太陽光電電廠，總裝置容量約 2,519.6 kWp</p></div>
+      <div class="filters">
+        <button class="filter on" data-f="all">全部</button>
+        <button class="filter" data-f="高雄">高雄</button>
+        <button class="filter" data-f="台中">台中</button>
+        <button class="filter" data-f="彰化">彰化</button>
+        <button class="filter" data-f="台南">台南</button>
+      </div>
+      <div class="projects" id="projects-list"></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">PROCESS</span><h2>合作流程</h2><p>簡單五步驟，屋頂就開始為您創造收益</p></div>
+      <div class="steps">
+        <div class="step"><h4>諮詢評估</h4><p>線上或電話初步了解屋頂/土地條件</p></div>
+        <div class="step"><h4>免費場勘</h4><p>專人現場量測面積、方位與結構</p></div>
+        <div class="step"><h4>方案簽約</h4><p>提供收益試算與合約，雙方確認後簽約</p></div>
+        <div class="step"><h4>申設施工</h4><p>辦理許可、施工建置與台電併網</p></div>
+        <div class="step"><h4>發電回饋</h4><p>開始發電，每月結算租金並提供發電資訊</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="calc">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">ESTIMATE</span><h2>屋頂收益試算</h2><p>輸入屋頂面積，快速估算可建置容量與年發電量</p></div>
+      <div class="calc">
+        <div class="calc-form">
+          <label for="area">可用屋頂面積（坪）</label>
+          <input id="area" type="number" min="0" value="300">
+          <label for="region">所在地區</label>
+          <select id="region">
+            <option value="1100">北部（年均約 1,100 度/kWp）</option>
+            <option value="1250" selected>中部（年均約 1,250 度/kWp）</option>
+            <option value="1350">南部（年均約 1,350 度/kWp）</option>
+            <option value="1200">東部（年均約 1,200 度/kWp）</option>
+          </select>
+          <p style="font-size:.82rem;color:var(--muted);margin-top:14px">估算依據：每坪約可裝設 1 kWp；實際容量與收益以現場場勘及合約為準。</p>
+        </div>
+        <div class="calc-out">
+          <div><small>預估建置容量</small><b id="o-cap">—</b></div>
+          <div><small>預估年發電量</small><b id="o-kwh">—</b></div>
+          <div><small>年減碳量（以約 0.474 kg CO₂e/度估算，可依能源署最新公告調整）</small><b id="o-co2">—</b></div>
+          <a href="#contact" class="btn" style="background:#ffd27a;color:#1d2a24;align-self:flex-start">取得正式收益評估</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">FAQ</span><h2>常見問題</h2></div>
+      <div class="faq">
+        <details><summary>出租屋頂需要負擔任何費用嗎？</summary><p>不需要。設備、施工與維運費用皆由睦勤綠能負擔，您只需提供屋頂並依約領取租金。</p></details>
+        <details><summary>合約期間多長？租金怎麼計算與發放？</summary><p>租約期間為 20 年，並經法院或主管機關公證。租金依該案場每月售電收入的約定比例回饋，也可以約定固定年租。我們每月依台電轉供通知結算，寄出請款單，屋主開立發票後即匯款。</p></details>
+        <details><summary>安裝太陽能板會影響屋頂結構或漏水嗎？</summary><p>施工前會由技師評估結構安全，並採用專業防水工法；太陽能板還能為屋頂遮陽，降低室內溫度。</p></details>
+        <details><summary>你們的電賣給誰？企業可以買綠電嗎？</summary><p>目前案場電力以轉供方式售予再生能源售電業，並通過 T-REC 設備查核，可隨電力移轉再生能源憑證。企業若有綠電需求，歡迎與我們聯繫。</p></details>
+        <details><summary>颱風或地震時安全嗎？</summary><p>支架依法規進行抗風設計，並由專業維運團隊定期巡檢；颱風過後會加強檢查，確保結構與屋頂安全。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">NEWS</span><h2>最新消息</h2></div>
+      <div class="news">
+        <div class="news-item"><time>2026.12</time><h3>睦勤綠能官方網站正式上線</h3><p>歡迎透過官網了解我們的服務與 12 座案場實績。</p></div>
+        <div class="news-item"><time>2024.05</time><h3>全面轉型綠電轉供</h3><p>與再生能源售電業簽訂轉供契約，旗下案場綠電直接供應企業用戶。</p></div>
+        <div class="news-item"><time>2024.04</time><h3>台南博聚案場併網發電</h3><p>台南安南區 328 kWp 工廠屋頂電廠正式併網，為第 12 座營運案場。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="sec-head"><span class="tag">CONTACT</span><h2>聯絡我們</h2><p>留下您的資料，專人將於 1–2 個工作天內與您聯繫</p></div>
+      <div class="contact">
+        <div>
+          <ul class="info-list">
+            <li><b>公司名稱</b><span>睦勤綠能微電網股份有限公司</span></li>
+            <li><b>統一編號</b><span>42639776</span></li>
+            <li><b>電話</b><span><a href="tel:+886222303390">(02) 2230-3390</a></span></li>
+            <li><b>Email</b><span><a href="mailto:Daniel901105@gmail.com">Daniel901105@gmail.com</a></span></li>
+            <li><b>地址</b><span>台北市大安區忠孝東路四段 178 號 8 樓</span></li>
+            <li><b>服務時間</b><span>週一至週五 09:00–17:00</span></li>
+          </ul>
+          <iframe class="map" title="公司位置地圖" loading="lazy" style="border:0;width:100%" src="https://www.google.com/maps?q=%E5%8F%B0%E5%8C%97%E5%B8%82%E5%A4%A7%E5%AE%89%E5%8D%80%E5%BF%A0%E5%AD%9D%E6%9D%B1%E8%B7%AF%E5%9B%9B%E6%AE%B5178%E8%99%9F&output=embed"></iframe>
+        </div>
+        <form class="cf" id="cf">
+          <div class="row2">
+            <div><label for="n">姓名 *</label><input id="n" required></div>
+            <div><label for="p">聯絡電話 *</label><input id="p" type="tel" required></div>
+          </div>
+          <label for="e">Email</label><input id="e" type="email">
+          <div class="row2">
+            <div><label for="t">諮詢類型</label>
+              <select id="t"><option>屋頂出租</option><option>土地合作</option><option>企業購買綠電</option><option>投資合作</option><option>其他</option></select></div>
+            <div><label for="a">屋頂/土地面積（坪）</label><input id="a" type="number" min="0"></div>
+          </div>
+          <label for="loc">案場地址或區域</label><input id="loc" placeholder="例如：高雄市大寮區">
+          <label for="m">留言</label><textarea id="m"></textarea>
+          <button class="btn btn-primary" type="submit">送出諮詢</button>
+          <p class="ok" id="ok">已開啟您的郵件程式，寄出後我們會盡快與您聯繫！</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><img src="assets/logo.png" alt="Moon Energy 睦勤綠能微電網" style="height:44px;background:#fff;border-radius:8px;padding:4px 8px;margin-bottom:10px"><p>讓每一片陽光，都成為穩定的綠色收益。</p><p style="margin-top:8px">統一編號 42639776｜(02) 2230-3390</p></div>
+      <div><h4>快速連結</h4><ul><li><a href="#services">服務項目</a></li><li><a href="#projects">案場實績</a></li><li><a href="#faq">常見問題</a></li><li><a href="#contact">聯絡我們</a></li></ul></div>
+      <div><h4>客戶專區</h4><ul><li><a href="#" title="之後連到發電監控系統">發電監控查詢（建置中）</a></li><li><a href="#" title="之後連到租金發放系統">租金發放查詢（建置中）</a></li></ul></div>
+    </div>
+    <div class="copy">© <span id="y"></span> 睦勤綠能微電網股份有限公司 Moon Energy 版權所有</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  // 選單點擊後收合
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
+  // 案場資料（容量 kWp、併網年月）
+  const SITES = [
+    ['高雄','輔英科技大學','大學校舍屋頂',243.6,'2019/10','site-fooyin.jpg'],
+    ['高雄','誠兌企業','工廠屋頂',69.235,'2019/01'],
+    ['高雄','維俊企業','工廠屋頂',71.675,'2019/02'],
+    ['高雄','欣欣市場','市場屋頂',318.37,'2020/04','site-xinxin.jpg'],
+    ['高雄','富騰國際實業','工廠屋頂',278.4,'2020/09'],
+    ['高雄','飛快隔間設計','工廠屋頂',99.82,'2020/09','site-feikuai.jpg'],
+    ['台中','致用高中','高中校舍屋頂',429.97,'2020/03','site-zhiyong.jpg'],
+    ['彰化','中州科大宿舍','校舍屋頂',167.4,'2019/12'],
+    ['彰化','中州科大體育館','體育館屋頂',199.95,'2019/12'],
+    ['台南','台南仁愛之家－康寧園','社福機構屋頂',238.05,'2022/12'],
+    ['台南','台南仁愛之家－家本部','社福機構屋頂',74.52,'2022/12'],
+    ['台南','博聚實業','工廠屋頂',328.575,'2024/04'],
+  ];
+  const GRAD = {'高雄':'', '台中':' b', '彰化':' c', '台南':' d'};
+  document.getElementById('projects-list').innerHTML = SITES.map(([city,name,type,kwp,date,img]) => `
+    <article class="proj" data-type="${city}">
+      <div class="proj-img${GRAD[city]}"${img ? ` style="background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 55%),url(assets/${img}) center/cover"` : ''}>${city}</div>
+      <div class="proj-body"><span class="pill">${type}</span><h3>${city}｜${name}</h3>
+        <div class="meta"><span>容量 <b>${kwp.toLocaleString('zh-TW',{maximumFractionDigits:1})} kWp</b></span><span>併網 <b>${date}</b></span></div></div>
+    </article>`).join('');
+  document.querySelectorAll('.filter').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    const f = btn.dataset.f;
+    document.querySelectorAll('.proj').forEach(p => p.style.display = (f === 'all' || p.dataset.type === f) ? '' : 'none');
+  }));
+  // 聯絡表單：組成郵件內容，開啟使用者的郵件程式寄給公司
+  document.getElementById('cf').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const body = `姓名：${v('n')}\n電話：${v('p')}\nEmail：${v('e')}\n諮詢類型：${v('t')}\n面積（坪）：${v('a')}\n地址/區域：${v('loc')}\n\n${v('m')}`;
+    location.href = 'mailto:Daniel901105@gmail.com?subject=' + encodeURIComponent('官網諮詢－' + v('t') + '－' + v('n')) + '&body=' + encodeURIComponent(body);
+    document.getElementById('ok').style.display = 'block';
+  });
+  // 收益試算
+  const fmt = n => n.toLocaleString('zh-TW', {maximumFractionDigits: 0});
+  function calc(){
+    const area = Math.max(0, +document.getElementById('area').value || 0);
+    const yieldPer = +document.getElementById('region').value;
+    const kwp = area * 1;
+    const kwh = kwp * yieldPer;
+    document.getElementById('o-cap').textContent = fmt(kwp) + ' kWp';
+    document.getElementById('o-kwh').textContent = fmt(kwh) + ' 度';
+    document.getElementById('o-co2').textContent = fmt(kwh * 0.474 / 1000) + ' 公噸';
+  }
+  ['area','region'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+  calc();
+</script>
+</body>
+</html>
